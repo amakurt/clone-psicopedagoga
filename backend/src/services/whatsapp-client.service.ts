@@ -192,11 +192,21 @@ export async function checkEvolutionHealth(): Promise<{
     const latencyMs = Date.now() - start;
     if (res.ok) {
       const data = (await res.json()) as any;
+      const publicUrl = process.env.EVOLUTION_PUBLIC_URL
+        ? normalizeApiUrl(process.env.EVOLUTION_PUBLIC_URL)
+        : /localhost|127\.0\.0\.1/i.test(apiUrl) && process.env.NODE_ENV === 'production'
+          ? 'https://evo.edupsychpro.tech'
+          : apiUrl;
+      const rawManager = data?.manager || `${publicUrl}/manager`;
+      const managerUrl =
+        /localhost|127\.0\.0\.1/i.test(rawManager) && publicUrl !== apiUrl
+          ? `${publicUrl}/manager`
+          : rawManager;
       return {
         online: true,
         status: res.status,
         version: data?.version || 'v2',
-        managerUrl: data?.manager || `${apiUrl}/manager`,
+        managerUrl,
         latencyMs,
       };
     }

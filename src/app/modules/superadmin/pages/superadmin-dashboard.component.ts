@@ -682,7 +682,7 @@ import { DialogService } from '../../../shared/services/dialog.service';
                 
                 <div class="pt-3">
                   <a
-                    href="http://localhost:8080/manager"
+                    [href]="evolutionManagerUrl()"
                     target="_blank"
                     rel="noopener noreferrer"
                     class="w-full px-3 py-2 bg-slate-800 hover:bg-slate-700 active:scale-95 text-slate-200 hover:text-white rounded-xl text-xs font-bold transition-all flex items-center justify-center gap-1.5 border border-slate-700">
@@ -3360,6 +3360,17 @@ export class SuperAdminDashboardComponent implements OnInit {
 
   eligibleClinicsCount(): number {
     return this.whatsappInstances().filter(i => i.eligible).length;
+  }
+
+  evolutionManagerUrl(): string {
+    const isLocalHost =
+      typeof window !== 'undefined' &&
+      (window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1');
+    const backendUrl = this.gatewayStatus()?.health?.managerUrl;
+    if (backendUrl && (isLocalHost || !/localhost|127\.0\.0\.1/i.test(backendUrl))) {
+      return backendUrl;
+    }
+    return isLocalHost ? 'http://localhost:8080/manager' : 'https://evo.edupsychpro.tech/manager';
   }
 
   filteredWhatsappInstances(): ClinicWhatsAppInstance[] {
