@@ -449,10 +449,21 @@ export async function logoutEvolutionInstance(instanceName: string): Promise<{ s
       headers: { apikey: apiKey },
       signal: AbortSignal.timeout(8000),
     });
-    if (!res.ok && res.status !== 404) {
-      return { success: false, error: `HTTP ${res.status}` };
+    if (res.ok || res.status === 404) {
+      return { success: true };
     }
-    return { success: true };
+
+    // Fallback: se a sessão já caiu no celular e /logout retornar 500/400, remove a instância obsoleta
+    const delRes = await fetch(`${apiUrl}/instance/delete/${cleanName}`, {
+      method: 'DELETE',
+      headers: { apikey: apiKey },
+      signal: AbortSignal.timeout(8000),
+    });
+    if (delRes.ok || delRes.status === 404) {
+      return { success: true };
+    }
+
+    return { success: false, error: `HTTP ${res.status}` };
   } catch (err: any) {
     return { success: false, error: err.message || 'Erro ao desconectar' };
   }
