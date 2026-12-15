@@ -11,7 +11,6 @@ import { enforceTenantStatus } from '../lib/billing';
 import { authenticate } from '../middleware';
 import { sendEmail, emailConfigured, send2FAEmail } from '../lib/email';
 import { generateBase32Secret, verifyTOTP, getOtpAuthUrl } from '../lib/totp';
-import { sendWhatsAppMessage } from './whatsapp';
 import { sendSystemWhatsApp2FA } from '../services/whatsapp-client.service';
 
 const router = Router();
@@ -156,7 +155,7 @@ async function sendVerificationMessage(user: any, code: string, token: string, t
 
   if (user.phone) {
     try {
-      await sendWhatsAppMessage(
+      await sendSystemWhatsApp2FA(
         user.phone,
         `EduPsych Pro: ${isActivation ? 'Confirme seu cadastro' : 'Seu código de recuperação'} ${code}. Link: ${link}`
       );

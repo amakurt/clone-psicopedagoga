@@ -46,7 +46,7 @@ services:
       DATABASE_SAVE_DATA_CHATS: "true"
       CACHE_REDIS_ENABLED: "false"
       LOG_LEVEL: ERROR,WARN,INFO
-      CONFIG_SESSION_PHONE_CLIENT: "EduPsych Pro"
+      CONFIG_SESSION_PHONE_CLIENT: "AVA Systems"
       CONFIG_SESSION_PHONE_NAME: "Chrome (Linux)"
       QRCODE_LIMIT: 30
       DEL_INSTANCE: "true"
