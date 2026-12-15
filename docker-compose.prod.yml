@@ -27,7 +27,7 @@ services:
   # 2. EVOLUTION API V2 (GATEWAY WHATSAPP MULTI-CLÍNICA)
   # =========================================================================
   evolution-api:
-    image: evoapicloud/evolution-api:v2.3.7
+    image: evoapicloud/evolution-api:v2.3.8
     container_name: edupsych-evolution
     restart: always
     environment:
